@@ -14,6 +14,8 @@ adminemail: 0xloem@gmail.com
 # users who are wiki admins
 adminuser:
 - 0xloem@gmail.com
+- community
+- xloem
 # users who are banned from the wiki
 banned_users: []
 # where the source of the wiki is located
@@ -62,6 +64,15 @@ add_plugins:
 - testpagespec
 - version
 - theme
+- opendiscussion
+- txt
+- osm
+- anonok
+- gitpush
+- html
+- comments
+- mirrorlist
+- po
 # plugins to disable
 disable_plugins: []
 # additional directory to search for template files
@@ -83,7 +94,7 @@ discussion: 1
 # name of Discussion pages
 discussionpage: Discussion
 # use elements new in HTML5 like <section>?
-html5: 0
+html5: 1
 # only send cookies over SSL connections?
 sslcookie: 0
 # extension to use for new pages
@@ -109,8 +120,7 @@ libdirs: []
 # extra library and plugin directory (searched after libdirs)
 libdir: /home/b-resourcesharing/.ikiwiki
 # environment variables
-ENV:
-  TMPDIR: /home/b-resourcesharing/tmp
+#ENV: ''
 # time zone name
 timezone: GMT
 # regexp of normally excluded files to include
@@ -168,7 +178,8 @@ gitmaster_branch: master
 
 # gitpush plugin
 # git repository urls that changes are pushed to
-#git_push_to: []
+git_push_to:
+- git@github.com:xloem/sharedresources.wiki.git
 
 # htmlscrubber plugin
 # PageSpec specifying pages not to scrub
@@ -186,13 +197,13 @@ hostname: resourcesharing.branchable.com
 # site creation datestamp
 created: 1584128467
 # how many days to retain logs
-#log_period: 7
+log_period: 16777216
 # disable IPv6?
 ipv6_disabled: 0
 # redirect from http to https?
-redirect_to_https: 0
+redirect_to_https: 1
 # use Lets Encrypt to generate https certificate?
-#use_letsencrypt: 1
+use_letsencrypt: 1
 
 # inline plugin
 # enable rss feeds by default?
@@ -200,9 +211,9 @@ rss: 1
 # enable atom feeds by default?
 atom: 1
 # allow rss feeds to be used?
-#allowrss: 0
+allowrss: 1
 # allow atom feeds to be used?
-#allowatom: 0
+allowatom: 1
 # urls to ping (using XML-RPC) on feed update
 pingurl: []
 
@@ -270,7 +281,7 @@ langdefdir: /usr/share/highlight/langDefs
 
 # mdwn plugin
 # enable multimarkdown features?
-#multimarkdown: 0
+multimarkdown: 1
 # disable use of markdown discount?
 #nodiscount: 0
 # enable footnotes in Markdown (where supported)?
@@ -280,16 +291,16 @@ mdwn_alpha_lists: 0
 
 # po plugin
 # master language (non-PO files)
-#po_master_language: en|English
+po_master_language: en|English
 # slave languages (translated via PO files) format: ll|Langname
 #po_slave_languages:
 #- fr|FranÃ§ais
 #- es|EspaÃ±ol
 #- de|Deutsch
 # PageSpec controlling which pages are translatable
-#po_translatable_pages: '* and !*/Discussion'
+po_translatable_pages: ''
 # internal linking behavior (default/current/negotiated)
-#po_link_to: current
+po_link_to: default
 
 ######################################################################
 # special-purpose plugins
@@ -322,8 +333,8 @@ mdwn_alpha_lists: 0
 
 ######################################################################
 # web plugins
-#   (404, attachment, comments, editdiff, edittemplate, getsource, google,
-#    goto, mirrorlist, remove, rename, repolist, search, theme, userlist,
+#   (404, attachment, comments, editdiff, edittemplate, google, goto,
+#    mirrorlist, remove, rename, repolist, search, theme, userlist,
 #    websetup, wmd)
 ######################################################################
 
@@ -335,23 +346,19 @@ virus_checker: clamdscan -
 
 # comments plugin
 # PageSpec of pages where comments are allowed
-#comments_pagespec: blog/* and !*/Discussion
+comments_pagespec: ''
 # PageSpec of pages where posting new comments is not allowed
-#comments_closed_pagespec: blog/controversial or blog/flamewar
+comments_closed_pagespec: ''
 # Base name for comments, e.g. "comment_" for pages like "sandbox/comment_12"
-#comments_pagename: ''
+comments_pagename: comment_
 # Interpret directives in comments?
 #comments_allowdirectives: 0
 # Allow anonymous commenters to set an author name?
-#comments_allowauthor: 0
+comments_allowauthor: 1
 # commit comments to the VCS
-#comments_commit: 1
+comments_commit: 1
 # Restrict formats for comments to (no restriction if empty)
-#comments_allowformats: mdwn txt
-
-# getsource plugin
-# Mime type for returned source.
-#getsource_mimetype: text/plain; charset=utf-8
+comments_allowformats: ''
 
 # mirrorlist plugin
 # list of mirrors
@@ -408,13 +415,13 @@ websetup_show_unsafe: 0
 
 # calendar plugin
 # base of the archives hierarchy
-#archivebase: archives
+archivebase: archives
 # PageSpec of pages to include in the archives, if option `calendar_autocreate` is true.
-#archive_pagespec: page(posts/*) and !*/Discussion
+archive_pagespec: '*'
 # autocreate new calendar pages?
-#calendar_autocreate: 1
+calendar_autocreate: ''
 # if set, when building calendar pages, also build pages of year and month when no pages were published (building empty calendars).
-#calendar_fill_gaps: 1
+calendar_fill_gaps: 1
 
 # img plugin
 # Image formats to process (jpeg, png, gif, svg, pdf or 'everything' to accept all)
@@ -451,13 +458,13 @@ directive_description_dir: ikiwiki/directive
 
 # aggregate plugin
 # enable aggregation to internal pages?
-#aggregateinternal: 1
+aggregateinternal: 1
 # allow aggregation to be triggered via the web?
 #aggregate_webtrigger: 0
 
 # autoindex plugin
 # commit autocreated index pages
-#autoindex_commit: 1
+autoindex_commit: 1
 
 # camelcase plugin
 # list of words to not turn into links
@@ -477,7 +484,7 @@ directive_description_dir: ikiwiki/directive
 
 # prettydate plugin
 # format to use to display date
-#prettydateformat: '%X, %B %o, %Y'
+prettydateformat: '%X, %B %o, %Y'
 
 # recentchanges plugin
 # name of the recentchanges page
